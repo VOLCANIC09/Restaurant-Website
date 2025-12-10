@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Menu - Golden Spoon</title>
+<style>
+body { font-family: Arial; background: #fff3e6; margin: 0; }
+header { background: #ff6600; padding: 20px; text-align: center; color: white; }
+nav a { margin: 15px; color: white; text-decoration: none; }
+.menu-item { background: white; margin: 20px auto; padding: 20px; width: 50%; border-radius: 10px; }
+</style>
+</head>
+
+<body onload="checkLogin()">
+
+<header>
+    <h1>Our Menu</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="reservation.html">Reservation</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="#" onclick="logout()">Logout</a>
+    </nav>
+</header>
+
+<div class="menu-item">
+    <h3>Grilled Chicken</h3>
+    <p>$12.99</p>
+</div>
+
+<div class="menu-item">
+    <h3>Beef Steak</h3>
+    <p>$18.50</p>
+</div>
+
+<div class="menu-item">
+    <h3>Pasta Alfredo</h3>
+    <p>$10.00</p>
+</div>
+
+<script>
+function checkLogin() {
+    if (localStorage.getItem("loggedIn") !== "true") {
+        window.location.href = "login.html";
+    }
+}
+
+function logout() {
+    localStorage.removeItem("loggedIn");
+    window.location.href = "login.html";
+}
+</script>
+</body>
+</html>

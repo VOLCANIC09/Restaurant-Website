@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Reservation</title>
+<style>
+body { background: #fff3e6; font-family: Arial; margin: 0; }
+header { background: #ff6600; padding: 20px; text-align: center; color: white; }
+nav a { margin: 15px; color: white; text-decoration: none; }
+form { width: 40%; margin: auto; margin-top: 40px; background: white; padding: 20px; border-radius: 10px; }
+input, select { width: 90%; padding: 10px; margin: 10px; }
+button { padding: 10px 20px; background: #ff6600; border: none; color: white; cursor: pointer; }
+</style>
+</head>
+
+<body onload="checkLogin()">
+
+<header>
+    <h1>Table Reservation</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="reservation.html">Reservation</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="#" onclick="logout()">Logout</a>
+    </nav>
+</header>
+
+<form onsubmit="submitReservation(event)">
+    <h2>Book a Table</h2>
+    <input type="text" id="name" placeholder="Full Name" required>
+    <input type="number" id="guests" placeholder="Number of Guests" required>
+    <input type="date" id="date" required>
+    <input type="time" id="time" required>
+    <button type="submit">Reserve</button>
+    <p id="msg" style="color:green;"></p>
+</form>
+
+<script>
+function checkLogin() {
+    if (!localStorage.getItem("loggedIn")) {
+        window.location.href = "login.html";
+    }
+}
+
+function logout() {
+    localStorage.removeItem("loggedIn");
+    window.location.href = "login.html";
+}
+
+function submitReservation(event) {
+    event.preventDefault();
+    document.getElementById("msg").innerText = "Reservation successful!";
+}
+</script>
+
+</body>
+</html>

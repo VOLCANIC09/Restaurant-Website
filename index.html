@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Golden Spoon Restaurant</title>
+<style>
+body { font-family: Arial; margin: 0; background: #fff3e6; }
+header { background: #ff6600; padding: 20px; color: white; text-align: center; }
+nav a { margin: 15px; color: white; text-decoration: none; font-size: 18px; }
+section { padding: 40px; text-align: center; }
+footer { background: #ff6600; color: white; text-align: center; padding: 10px; margin-top: 30px; }
+</style>
+</head>
+
+<body onload="checkLogin()">
+
+<header>
+    <h1>Golden Spoon Restaurant</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="reservation.html">Reservation</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="#" onclick="logout()">Logout</a>
+    </nav>
+</header>
+
+<section>
+    <h2>Welcome to the Golden Spoon</h2>
+    <p>Experience the finest dining with delicious meals & a cozy atmosphere.</p>
+</section>
+
+<footer>
+    © 2025 Golden Spoon Restaurant
+</footer>
+
+<script>
+function checkLogin() {
+    if (localStorage.getItem("loggedIn") !== "true") {
+        window.location.href = "login.html";
+    }
+}
+
+function logout() {
+    localStorage.removeItem("loggedIn");
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>
